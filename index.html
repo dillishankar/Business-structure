@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Structure Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f5;
+    --muted: #6b6b80;
+
+    --re:    #f97316;
+    --sw:    #3b82f6;
+    --dm:    #a855f7;
+    --ic:    #f59e0b;
+    --mp:    #ef4444;
+    --fv:    #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 32px;
+  }
+
+  /* ── header ── */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  header .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, #6b6b80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* ── legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 44px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── platform icon map ── */
+  .platform-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    transition: transform .15s, background .15s;
+    white-space: nowrap;
+  }
+  .platform-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.09);
+  }
+  .platform-pill .icon { font-size: 14px; }
+
+  /* ── grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* ── card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+    animation: fadeUp .5s both;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.14);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    background: var(--accent);
+  }
+  .card-glow {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .06;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .card-count {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  /* ── summary row ── */
+  .summary {
+    max-width: 1300px;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: .05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(1) { animation-delay: .05s }
+  .card:nth-child(2) { animation-delay: .10s }
+  .card:nth-child(3) { animation-delay: .15s }
+  .card:nth-child(4) { animation-delay: .20s }
+  .card:nth-child(5) { animation-delay: .25s }
+  .card:nth-child(6) { animation-delay: .30s }
+
+  /* colour vars per card */
+  .re { --accent: var(--re); }
+  .sw { --accent: var(--sw); }
+  .dm { --accent: var(--dm); }
+  .ic { --accent: var(--ic); }
+  .mp { --accent: var(--mp); }
+  .fv { --accent: var(--fv); }
+
+  /* coloured pills per business */
+  .re .platform-pill { border-color: rgba(249,115,22,.25); }
+  .sw .platform-pill { border-color: rgba(59,130,246,.25); }
+  .dm .platform-pill { border-color: rgba(168,85,247,.25); }
+  .ic .platform-pill { border-color: rgba(245,158,11,.25); }
+  .mp .platform-pill { border-color: rgba(239,68,68,.25); }
+  .fv .platform-pill { border-color: rgba(34,197,94,.25); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Business Overview</div>
+  <h1>Full Business Structure</h1>
+  <p>Platform presence mapped across all 6 business verticals</p>
+</header>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--re)"></div>Real Estate</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sw)"></div>Software Dev</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--dm)"></div>Digital Marketing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--ic)"></div>Interior & Construction</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--mp)"></div>Masala Product</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--fv)"></div>Fruits & Vegetables</div>
+</div>
+
+<!-- Cards -->
+<div class="grid">
+
+  <!-- Real Estate -->
+  <div class="card re">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">🏡</div>
+      <div>
+        <div class="card-title">Real Estate</div>
+        <div class="card-count">6 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">🌐</span>Website</span>
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">👍</span>Facebook Page</span>
+      <span class="platform-pill"><span class="icon">▶️</span>YouTube</span>
+    </div>
+  </div>
+
+  <!-- Software Development -->
+  <div class="card sw">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">💻</div>
+      <div>
+        <div class="card-title">Software Development</div>
+        <div class="card-count">6 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">🌐</span>Website</span>
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">💼</span>LinkedIn</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">▶️</span>YouTube</span>
+    </div>
+  </div>
+
+  <!-- Digital Marketing -->
+  <div class="card dm">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">📈</div>
+      <div>
+        <div class="card-title">Digital Marketing</div>
+        <div class="card-count">7 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">🌐</span>Website</span>
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">👍</span>Facebook Page</span>
+      <span class="platform-pill"><span class="icon">▶️</span>YouTube</span>
+      <span class="platform-pill"><span class="icon">💼</span>LinkedIn</span>
+    </div>
+  </div>
+
+  <!-- Interior & Construction -->
+  <div class="card ic">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">🏗️</div>
+      <div>
+        <div class="card-title">Interior & Construction</div>
+        <div class="card-count">6 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">🌐</span>Website</span>
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">👍</span>Facebook Page</span>
+      <span class="platform-pill"><span class="icon">▶️</span>YouTube</span>
+    </div>
+  </div>
+
+  <!-- Masala Product -->
+  <div class="card mp">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">🌶️</div>
+      <div>
+        <div class="card-title">Masala Product</div>
+        <div class="card-count">6 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">🌐</span>Website (E-com)</span>
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">👍</span>Facebook Page</span>
+      <span class="platform-pill"><span class="icon">▶️</span>YouTube</span>
+    </div>
+  </div>
+
+  <!-- Fruits & Vegetables -->
+  <div class="card fv">
+    <div class="card-glow"></div>
+    <div class="card-header">
+      <div class="card-icon">🥦</div>
+      <div>
+        <div class="card-title">Fruits & Veg Shop</div>
+        <div class="card-count">4 platforms</div>
+      </div>
+    </div>
+    <div class="platforms">
+      <span class="platform-pill"><span class="icon">📍</span>Google Business</span>
+      <span class="platform-pill"><span class="icon">💬</span>WhatsApp Business</span>
+      <span class="platform-pill"><span class="icon">📸</span>Instagram</span>
+      <span class="platform-pill"><span class="icon">👍</span>Facebook Page</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Summary Stats -->
+<div class="summary">
+  <div class="stat-box">
+    <div class="stat-num" style="color:var(--text)">6</div>
+    <div class="stat-label">BUSINESSES</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" style="color:#3b82f6">5</div>
+    <div class="stat-label">WITH WEBSITE</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" style="color:#a855f7">2</div>
+    <div class="stat-label">WITH LINKEDIN</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" style="color:#22c55e">6</div>
+    <div class="stat-label">ON WHATSAPP</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" style="color:#f97316">35</div>
+    <div class="stat-label">TOTAL PROFILES</div>
+  </div>
+</div>
+
+</body>
+</html>
